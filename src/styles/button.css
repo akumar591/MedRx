@@ -1,0 +1,63 @@
+/* ===== Buttons (global) ===== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: 500 15px "Poppins", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+/* ---------- Variants ---------- */
+.btn-primary {
+    background: var(--red);
+    color: #fff;
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: #fff;
+}
+
+.btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+/* White button with soft border (e.g. Login) */
+.btn-light {
+    background: #fff;
+    color: var(--navy);
+    border-color: #e1e6ef;
+}
+
+/* ---------- Hover ---------- */
+.btn:hover {
+    filter: brightness(0.92);
+}
+
+.btn-light:hover {
+    background: #f6f8fc;
+    filter: none;
+}
+
+/* ---------- Sizes / shapes ---------- */
+/* Square icon-only button (e.g. mobile menu toggle) */
+.btn-icon {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 22px;
+}

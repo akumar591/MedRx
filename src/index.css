@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/poppins.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --red: #c4232b;
+  --navy: #0f2557;
+  --blue: #1d4f91;
+  --teal: #3a8fb7;
+  --bg: #f5f9fd;
+  --border: #dbe5f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--navy);
+  background: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

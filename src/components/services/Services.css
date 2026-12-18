@@ -1,0 +1,127 @@
+/* ===== Our Healthcare Services ===== */
+
+.services {
+    padding: 10px 0;
+}
+
+.services__container {
+    padding: 0 24px 0 44px;
+}
+
+.services__row,
+.services__list {
+    --bs-gutter-x: 15px;
+    --bs-gutter-y: 15px;
+}
+
+/* ---------- Title ---------- */
+.services__title {
+    width: 140px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--navy);
+}
+
+.services__line {
+    display: block;
+    width: 52px;
+    height: 3px;
+    margin-top: 10px;
+    background: var(--red);
+    border-radius: 2px;
+}
+
+/* ---------- Cards list ---------- */
+.services__list {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.services__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 83px;
+    padding: 0 16px 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 37, 87, 0.06);
+    color: var(--navy);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.services__card:hover {
+    transform: translateY(-2px);
+    border-color: #b9c9de;
+    box-shadow: 0 8px 20px rgba(15, 37, 87, 0.12);
+}
+
+.services__card:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.services__icon {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    color: var(--blue);
+}
+
+.services__card--red .services__icon {
+    color: var(--red);
+}
+
+.services__name {
+    display: flex;
+    flex-direction: column;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 19px;
+    white-space: nowrap;
+}
+
+.services__arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    width: 18px;
+    height: 18px;
+    color: var(--red);
+    transition: transform 0.2s ease;
+}
+
+.services__card:hover .services__arrow {
+    transform: translateX(3px);
+}
+
+/* ---------- Below xl: title on its own row ---------- */
+@media (max-width: 1199px) {
+    .services__title {
+        width: auto;
+    }
+
+    .services__row>div:first-child {
+        margin-bottom: 18px;
+    }
+}
+
+@media (max-width: 575px) {
+    .services__container {
+        padding: 0 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services__card,
+    .services__arrow {
+        transition: none;
+    }
+}

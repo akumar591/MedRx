@@ -1,0 +1,161 @@
+/* ===== Custom select (dropdown) ===== */
+
+.cselect {
+    position: relative;
+}
+
+/* ---------- Icons ---------- */
+.cselect__icon,
+.cselect__chevron {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--navy);
+}
+
+.cselect__icon {
+    left: 15px;
+    font-size: 16px;
+}
+
+.cselect__chevron {
+    right: 13px;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.cselect.is-open .cselect__chevron {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* ---------- Trigger (closed state) ---------- */
+.cselect__trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--care-field-h, 34px);
+    padding: 0 34px 0 45px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--navy);
+    font: 400 12.5px "Poppins", sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cselect__trigger.is-placeholder {
+    color: #5b6b8a;
+}
+
+.cselect__trigger:hover {
+    border-color: #b9c9de;
+}
+
+.cselect__trigger:focus-visible,
+.cselect.is-open .cselect__trigger {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.15);
+}
+
+.cselect__value {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Dropdown panel ---------- */
+.cselect__menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 200px;
+    margin: 0;
+    padding: 5px;
+    overflow-y: auto;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 14px 32px rgba(15, 37, 87, 0.16);
+    animation: cselect-in 0.14s ease-out;
+    scrollbar-width: thin;
+    scrollbar-color: #c3d1e3 transparent;
+}
+
+.cselect__menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cselect__menu::-webkit-scrollbar-thumb {
+    background: #c3d1e3;
+    border-radius: 6px;
+}
+
+@keyframes cselect-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Options ---------- */
+.cselect__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    color: var(--navy);
+    font: 400 12.5px "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+.cselect__option.is-active {
+    background: var(--bg);
+}
+
+.cselect__option.is-selected {
+    background: #e8f0fa;
+    color: var(--blue);
+    font-weight: 500;
+}
+
+.cselect__option .bi {
+    font-size: 16px;
+    color: var(--red);
+}
+
+/* ---------- Hidden input used only for "required" validation ---------- */
+.cselect__native {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cselect__menu {
+        animation: none;
+    }
+
+    .cselect__chevron {
+        transition: none;
+    }
+}

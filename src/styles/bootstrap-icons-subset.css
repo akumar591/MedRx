@@ -1,0 +1,205 @@
+@font-face {
+    font-family: 'bootstrap-icons';
+    src:
+        url('../assets/fonts/bootstrap-icons.woff2') format('woff2'),
+        url('../assets/fonts/bootstrap-icons.woff') format('woff');
+}
+
+.bi::before,
+[class^='bi-']::before,
+[class*=' bi-']::before {
+    --bi-icon-stroke: 0.75px;
+    --bi-icon-shadow: 0.35px;
+    --bi-icon-shadow-negative: -0.35px;
+
+    display: inline-block;
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    vertical-align: -0.125em;
+    -webkit-text-stroke: var(--bi-icon-stroke) currentColor;
+    text-shadow:
+        var(--bi-icon-shadow) 0 currentColor,
+        var(--bi-icon-shadow-negative) 0 currentColor;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-plus::before {
+    content: '\F4FE';
+}
+
+.bi-close::before {
+    content: '\F62A';
+}
+
+.bi-delete::before {
+    content: '\F78B';
+}
+
+.bi-edit::before {
+    content: '\F4CB';
+}
+
+.bi-calendar::before {
+    content: '\F1F6';
+}
+
+.bi-email::before {
+    content: '\F32F';
+}
+
+.bi-lock::before {
+    content: '\F47B';
+}
+
+.bi-eye::before {
+    content: '\F341';
+}
+
+.bi-eye-slash::before {
+    content: '\F340';
+}
+
+.bi-check-circle::before {
+    content: '\F270';
+}
+
+.bi-users::before {
+    content: '\F4D0';
+}
+
+.bi-clipboard::before {
+    content: '\F759';
+}
+
+.bi-search::before {
+    content: '\F52A';
+}
+
+.bi-briefcase::before {
+    content: '\F1CC';
+}
+
+.bi-alert::before {
+    content: '\F333';
+}
+
+.bi-refresh::before {
+    content: '\F116';
+}
+
+.bi-logout::before {
+    content: '\F1C3';
+}
+
+.bi-bell::before {
+    content: '\F18A';
+}
+
+.bi-check::before {
+    content: '\F272';
+}
+
+.bi-activity::before {
+    content: '\F66B';
+}
+
+.bi-chevron-double-left::before {
+    content: '\F27F';
+}
+
+.bi-chevron-double-right::before {
+    content: '\F280';
+}
+
+.bi-building::before {
+    content: '\F1DD';
+}
+
+.bi-grid::before {
+    content: '\F3FC';
+}
+
+.bi-folder::before {
+    content: '\F3D7';
+}
+
+.bi-bar-chart::before {
+    content: '\F17E';
+}
+
+.bi-file-text::before {
+    content: '\F3B9';
+}
+
+.bi-file-earmark-text::before {
+    content: '\F38B';
+}
+
+.bi-headset::before {
+    content: '\F414';
+}
+
+.bi-person::before {
+    content: '\F4E1';
+}
+
+.bi-cloud::before {
+    content: '\F2C1';
+}
+
+.bi-graph-up::before {
+    content: '\F3F2';
+}
+
+.bi-credit-card::before {
+    content: '\F2DC';
+}
+
+.bi-chevron-down::before {
+    content: '\F282';
+}
+
+.bi-fullscreen::before {
+    content: '\F3DF';
+}
+
+.bi-fullscreen-exit::before {
+    content: '\F3DE';
+}
+
+.bi-check2-square::before {
+    content: '\F271';
+}
+
+.bi-clock::before {
+    content: '\F293';
+}
+
+.bi-download::before {
+    content: '\F30A';
+}
+
+.bi-list-ul::before {
+    content: '\F478';
+}
+
+.bi-person-plus::before {
+    content: '\F4DD';
+}
+
+.bi-gear::before {
+    content: '\F3E5';
+}
+
+.bi-shield::before {
+    content: '\F53F';
+}
+
+.bi-pie-chart::before {
+    content: '\F4E9';
+}

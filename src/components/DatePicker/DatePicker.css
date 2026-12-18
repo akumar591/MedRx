@@ -1,0 +1,237 @@
+/* ===== Date picker ===== */
+
+.dpicker {
+    position: relative;
+}
+
+/* ---------- Field (closed state) ---------- */
+.dpicker__icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--navy);
+    pointer-events: none;
+}
+
+.dpicker__trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--care-field-h, 34px);
+    padding: 0 14px 0 45px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--navy);
+    font: 400 12.5px "Poppins", sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dpicker__trigger.is-placeholder {
+    color: #5b6b8a;
+}
+
+.dpicker__trigger:hover {
+    border-color: #b9c9de;
+}
+
+.dpicker__trigger:focus-visible,
+.dpicker.is-open .dpicker__trigger {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.15);
+}
+
+/* ---------- Popup ---------- */
+.dpicker__popup {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(15, 37, 87, 0.16);
+    animation: dpicker-in 0.14s ease-out;
+}
+
+.dpicker.is-up .dpicker__popup {
+    top: auto;
+    bottom: calc(100% + 4px);
+}
+
+@keyframes dpicker-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Header (month + arrows) ---------- */
+.dpicker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.dpicker__title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.dpicker__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: var(--bg);
+    border: 0;
+    border-radius: 6px;
+    color: var(--navy);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dpicker__nav .bi {
+    display: inline-block;
+    font-size: 12px;
+}
+
+.dpicker__nav--prev .bi {
+    transform: rotate(90deg);
+}
+
+.dpicker__nav--next .bi {
+    transform: rotate(-90deg);
+}
+
+.dpicker__nav:hover:not(:disabled) {
+    background: #e3ecf7;
+}
+
+.dpicker__nav:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 1px;
+}
+
+.dpicker__nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ---------- Weekdays + days ---------- */
+.dpicker__weekdays,
+.dpicker__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.dpicker__weekdays {
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 22px;
+    color: #6b7b99;
+}
+
+.dpicker__grid {
+    gap: 2px;
+}
+
+.dpicker__day {
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--navy);
+    font: 400 12.5px "Poppins", sans-serif;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dpicker__day:hover:not(.is-disabled):not(.is-selected) {
+    background: var(--bg);
+}
+
+.dpicker__day:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--blue);
+}
+
+.dpicker__day.is-today {
+    border-color: var(--blue);
+    font-weight: 500;
+}
+
+.dpicker__day.is-selected {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 500;
+}
+
+.dpicker__day.is-disabled {
+    color: #b7c2d4;
+    cursor: not-allowed;
+}
+
+/* ---------- Footer ---------- */
+.dpicker__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.dpicker__link {
+    padding: 4px 6px;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--red);
+    font: 500 12px "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+.dpicker__link--muted {
+    color: #6b7b99;
+}
+
+.dpicker__link:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.dpicker__link:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 1px;
+}
+
+.dpicker__link:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dpicker__popup {
+        animation: none;
+    }
+}
