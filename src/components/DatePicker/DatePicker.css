@@ -2,9 +2,9 @@
 
 .dpicker {
     position: relative;
+    z-index: 50;
 }
 
-/* ---------- Field (closed state) ---------- */
 .dpicker__icon {
     position: absolute;
     top: 50%;
@@ -52,7 +52,7 @@
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: 100;
     padding: 12px;
     background: #fff;
     border: 1px solid var(--border);

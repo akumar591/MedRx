@@ -1,0 +1,131 @@
+.why {
+    margin-top: 8px;
+    padding: 16px var(--page-gutter);
+    color: #fff;
+    background: linear-gradient(90deg, #0f2a5c 0%, #123369 55%, #0d2858 100%);
+}
+
+.why__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 20px;
+}
+
+.why__head {
+    flex-shrink: 0;
+    width: 170px;
+}
+
+.why__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.why__line {
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin-top: 8px;
+    background: var(--red);
+    border-radius: 2px;
+}
+
+.why__list {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.why__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    text-align: center;
+}
+
+.why__item+.why__item::before {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.why__icon {
+    font-size: 32px;
+    line-height: 1;
+    color: #fff;
+}
+
+.why__label {
+    font-size: 14px;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.why__label span {
+    display: block;
+}
+
+.why__btn {
+    flex-shrink: 0;
+    gap: 12px;
+    height: 46px;
+    padding: 0 34px;
+    font-size: 20px;
+    font-weight: 600;
+    background: linear-gradient(180deg, #d9383f 0%, #c4232b 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.why__btn .bi {
+    font-size: 22px;
+}
+
+@media (max-width: 1200px) {
+    .why__inner {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .why__head {
+        width: auto;
+    }
+
+    .why__list {
+        order: 3;
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .why__btn {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .why__list {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 18px;
+    }
+
+    .why__item::before {
+        display: none;
+    }
+
+    .why__btn {
+        width: 100%;
+        margin-left: 0;
+    }
+}

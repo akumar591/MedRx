@@ -9,9 +9,17 @@
     border: 1px solid transparent;
     border-radius: 8px;
     font: 500 15px "Poppins", sans-serif;
+    text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
     transition: filter 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus,
+.btn:active,
+.btn:visited {
+    text-decoration: none;
 }
 
 .btn:focus-visible {
@@ -20,25 +28,35 @@
 }
 
 /* ---------- Variants ---------- */
-.btn-primary {
-    background: var(--red);
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:visited {
+    background-color: var(--red);
     color: #fff;
 }
 
-.btn-navy {
-    background: var(--navy);
+.btn-navy,
+.btn-navy:hover,
+.btn-navy:focus,
+.btn-navy:visited {
+    background-color: var(--navy);
     color: #fff;
 }
 
-.btn-outline {
-    background: #fff;
+.btn-outline,
+.btn-outline:hover,
+.btn-outline:focus,
+.btn-outline:visited {
+    background-color: #fff;
     color: var(--navy);
     border-color: var(--navy);
 }
 
-/* White button with soft border (e.g. Login) */
-.btn-light {
-    background: #fff;
+.btn-light,
+.btn-light:focus,
+.btn-light:visited {
+    background-color: #fff;
     color: var(--navy);
     border-color: #e1e6ef;
 }
@@ -49,12 +67,13 @@
 }
 
 .btn-light:hover {
-    background: #f6f8fc;
+    background-color: #f6f8fc;
+    color: var(--navy);
+    border-color: #e1e6ef;
     filter: none;
 }
 
 /* ---------- Sizes / shapes ---------- */
-/* Square icon-only button (e.g. mobile menu toggle) */
 .btn-icon {
     width: 42px;
     height: 42px;

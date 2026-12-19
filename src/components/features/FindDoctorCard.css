@@ -1,0 +1,90 @@
+.find-doctor-card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    background: linear-gradient(135deg, #fff 35%, #eaf1f8 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 37, 87, 0.08);
+    overflow: hidden;
+}
+
+.find-doctor-card__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 60%;
+    height: 100%;
+    padding: 14px 10px 14px 18px;
+}
+
+.find-doctor-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy);
+}
+
+.find-doctor-card__desc {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--navy);
+}
+
+.find-doctor-card__btn {
+    align-self: flex-start;
+    flex-shrink: 0;
+    gap: 8px;
+    width: fit-content;
+    height: 30px;
+    margin-top: auto;
+    padding: 0 14px;
+    font-size: 13.5px;
+    border-radius: 6px;
+}
+
+.find-doctor-card__btn .bi {
+    font-size: 15px;
+}
+
+.find-doctor-card__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    z-index: 1;
+}
+
+.find-doctor-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 25%);
+}
+
+@media (max-width: 640px) {
+    .find-doctor-card {
+        flex-direction: column;
+    }
+
+    .find-doctor-card__content {
+        width: 100%;
+        height: auto;
+        padding: 16px;
+    }
+
+    .find-doctor-card__btn {
+        margin-top: 8px;
+    }
+
+    .find-doctor-card__media {
+        position: static;
+        width: 100%;
+        height: 220px;
+    }
+}

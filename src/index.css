@@ -11,6 +11,13 @@
   --teal: #3a8fb7;
   --bg: #f5f9fd;
   --border: #dbe5f0;
+  --page-gutter: 24px;
+}
+
+@media (max-width: 575px) {
+  :root {
+    --page-gutter: 16px;
+  }
 }
 
 * {

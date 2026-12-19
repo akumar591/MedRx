@@ -5,7 +5,8 @@
 }
 
 .services__container {
-    padding: 0 24px 0 44px;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
 }
 
 .services__row,
@@ -101,7 +102,6 @@
     transform: translateX(3px);
 }
 
-/* ---------- Below xl: title on its own row ---------- */
 @media (max-width: 1199px) {
     .services__title {
         width: auto;
