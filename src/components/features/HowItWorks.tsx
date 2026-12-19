@@ -1,4 +1,4 @@
-import './HowItWorks.css'
+import './HowitWorks.css'
 
 type Step = {
     icon: string
