@@ -3,19 +3,64 @@ import CustomSelect from './CustomSelect'
 import DatePicker from '../../components/DatePicker/DatePicker'
 import './FindCearWorldWide.css'
 
+export type TabKey = 'consultation' | 'video' | 'pharmacy' | 'hospital'
+
 type Tab = {
-    key: string
+    key: TabKey
     label: string
-    icon: string
     submitLabel: string
     placeholder: string
+    icon: React.ReactNode
 }
 
 const TABS: Tab[] = [
-    { key: 'consultation', label: 'Consultation', icon: 'bi-person', submitLabel: 'Find a Doctor', placeholder: 'Select Specialty' },
-    { key: 'hospital', label: 'Hospital', icon: 'bi-building', submitLabel: 'Find a Hospital', placeholder: 'Select Treatment' },
-    { key: 'pharmacy', label: 'Pharmacy', icon: 'bi-clipboard', submitLabel: 'Find a Pharmacy', placeholder: 'Select Category' },
-    { key: 'diagnostics', label: 'Diagnostics', icon: 'bi-activity', submitLabel: 'Find a Test', placeholder: 'Select Test Type' },
+    {
+        key: 'consultation',
+        label: 'Consultation',
+        submitLabel: 'Find a Doctor',
+        placeholder: 'Select speciality',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+        ),
+    },
+    {
+        key: 'video',
+        label: 'Teleconsult',
+        submitLabel: 'Start a Teleconsult',
+        placeholder: 'Select speciality',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="6" width="12" height="12" rx="2" />
+                <path d="M15 10l6-3v10l-6-3" />
+            </svg>
+        ),
+    },
+    {
+        key: 'pharmacy',
+        label: 'Pharmacy',
+        submitLabel: 'Find a Pharmacy',
+        placeholder: 'Select category',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)" />
+                <path d="M9.5 9.5l5 5" />
+            </svg>
+        ),
+    },
+    {
+        key: 'hospital',
+        label: 'Hospital',
+        submitLabel: 'Find a Hospital',
+        placeholder: 'Select department',
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 21V4h14v17M3 21h18M12 7v6M9 10h6M10 21v-4h4v4" />
+            </svg>
+        ),
+    },
 ]
 
 const SPECIALTIES = [
@@ -43,17 +88,27 @@ export type FindCareValues = {
 
 type Props = {
     onSearch?: (values: FindCareValues) => void
+    activeTabKey: TabKey
+    onTabSelect: (tab: TabKey) => void
+    onFormUse?: () => void
 }
 
-const FindCareWorldwide = ({ onSearch }: Props) => {
-    const [activeTab, setActiveTab] = useState<Tab>(TABS[0])
+const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse }: Props) => {
     const [specialty, setSpecialty] = useState('')
     const [location, setLocation] = useState('')
     const [date, setDate] = useState('')
 
-    const handleTabClick = (tab: Tab) => {
-        setActiveTab(tab)
+    const activeTab = TABS.find((tab) => tab.key === activeTabKey) ?? TABS[0]
+
+    const [previousTabKey, setPreviousTabKey] = useState(activeTabKey)
+    if (previousTabKey !== activeTabKey) {
+        setPreviousTabKey(activeTabKey)
         setSpecialty('')
+    }
+
+    const handleField = (setValue: (value: string) => void) => (value: string) => {
+        setValue(value)
+        onFormUse?.()
     }
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -67,7 +122,7 @@ const FindCareWorldwide = ({ onSearch }: Props) => {
                 Find Care Worldwide
             </h2>
 
-            {/* Tabs */}
+            {/* 4-column segmented service selector */}
             <div className="care-tabs" role="tablist" aria-label="Service type">
                 {TABS.map((tab) => {
                     const isActive = tab.key === activeTab.key
@@ -78,10 +133,10 @@ const FindCareWorldwide = ({ onSearch }: Props) => {
                             role="tab"
                             aria-selected={isActive}
                             className={`care-tab${isActive ? ' is-active' : ''}`}
-                            onClick={() => handleTabClick(tab)}
+                            onClick={() => onTabSelect(tab.key)}
                         >
-                            <i className={`bi ${tab.icon}`} aria-hidden="true" />
-                            <span>{tab.label}</span>
+                            <span className="care-tab__icon">{tab.icon}</span>
+                            <span className="care-tab__label">{tab.label}</span>
                         </button>
                     )
                 })}
@@ -89,31 +144,51 @@ const FindCareWorldwide = ({ onSearch }: Props) => {
 
             {/* Form */}
             <form className="care-form" onSubmit={handleSubmit}>
-                <CustomSelect
-                    name="specialty"
-                    icon="bi-activity"
-                    placeholder={activeTab.placeholder}
-                    options={SPECIALTIES}
-                    value={specialty}
-                    onChange={setSpecialty}
-                    required
-                />
+                <div className="care-field-group">
+                    <label className="care-field-label" htmlFor="care-category">
+                        Category
+                    </label>
+                    <CustomSelect
+                        id="care-category"
+                        name="specialty"
+                        placeholder={activeTab.placeholder}
+                        options={SPECIALTIES}
+                        value={specialty}
+                        onChange={handleField(setSpecialty)}
+                        required
+                    />
+                </div>
 
-                <CustomSelect
-                    name="location"
-                    icon="bi-building"
-                    placeholder="Choose Location (City / Country)"
-                    options={LOCATIONS}
-                    value={location}
-                    onChange={setLocation}
-                    required
-                />
+                <div className="care-field-group">
+                    <label className="care-field-label" htmlFor="care-location">
+                        Location
+                    </label>
+                    <CustomSelect
+                        id="care-location"
+                        name="location"
+                        placeholder="Choose city or country"
+                        options={LOCATIONS}
+                        value={location}
+                        onChange={handleField(setLocation)}
+                        required
+                    />
+                </div>
 
-                <DatePicker name="date" placeholder="Select Date" value={date} onChange={setDate} />
+                <div className="care-field-group">
+                    <label className="care-field-label" htmlFor="care-date">
+                        Date
+                    </label>
+                    <DatePicker
+                        id="care-date"
+                        name="date"
+                        placeholder="dd/mm/yyyy"
+                        value={date}
+                        onChange={handleField(setDate)}
+                    />
+                </div>
 
-                <button type="submit" className="btn btn-primary care-card__submit">
-                    <i className="bi bi-search" aria-hidden="true" />
-                    <span>{activeTab.submitLabel}</span>
+                <button type="submit" className="btn care-card__submit">
+                    {activeTab.submitLabel}
                 </button>
             </form>
         </section>

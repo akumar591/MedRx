@@ -16,12 +16,8 @@ const FindHospitalCard = ({ image, href, onClick }: FindHospitalCardProps) => {
 
     return (
         <article className="find-hospital-card">
-            <div className="find-hospital-card__media">
-                <img src={image} alt="Partner hospital" loading="lazy" />
+            <div className="find-hospital-card__content">
                 <h3 className="find-hospital-card__title">Find a Hospital</h3>
-            </div>
-
-            <div className="find-hospital-card__body">
                 <p className="find-hospital-card__desc">
                     Explore our partner hospitals, specialties and treatment areas.
                 </p>
@@ -35,6 +31,10 @@ const FindHospitalCard = ({ image, href, onClick }: FindHospitalCardProps) => {
                         {content}
                     </button>
                 )}
+            </div>
+
+            <div className="find-hospital-card__media">
+                <img src={image} alt="Partner hospital" loading="lazy" />
             </div>
         </article>
     );

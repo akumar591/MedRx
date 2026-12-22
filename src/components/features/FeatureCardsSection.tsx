@@ -1,4 +1,3 @@
-import HowItWorks from "./HowItWorks";
 import FindDoctorCard from "./FindDoctorCard";
 import FindHospitalCard from "./FindHospitalCard";
 import MedicalTourismCard from "./MedicalTourismCard";
@@ -11,9 +10,6 @@ import tourismImg from "../../assets/Airliner.png";
 const FeatureCardsSection = () => {
     return (
         <section className="feature-cards-section">
-            <div className="feature-cards-section__item">
-                <HowItWorks />
-            </div>
             <div className="feature-cards-section__item">
                 <FindDoctorCard image={doctorImg} href="/doctors" />
             </div>

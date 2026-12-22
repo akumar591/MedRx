@@ -7,12 +7,12 @@
     gap: 8px;
     padding: 10px 22px;
     border: 1px solid transparent;
-    border-radius: 8px;
-    font: 500 15px "Poppins", sans-serif;
+    border-radius: 999px;
+    font: 500 14.5px "Poppins", sans-serif;
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: filter 0.2s ease, background-color 0.2s ease;
+    transition: filter 0.2s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover,
@@ -32,51 +32,73 @@
 .btn-primary:hover,
 .btn-primary:focus,
 .btn-primary:visited {
-    background-color: var(--red);
-    color: #fff;
+    background: var(--teal-gradient);
+    color: var(--white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--red) 22%, transparent);
+}
+
+.btn-teal,
+.btn-teal:hover,
+.btn-teal:focus,
+.btn-teal:visited {
+    background: var(--mint-gradient);
+    color: var(--white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
 .btn-navy,
 .btn-navy:hover,
 .btn-navy:focus,
 .btn-navy:visited {
-    background-color: var(--navy);
-    color: #fff;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
+    color: var(--white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--blue) 22%, transparent);
 }
 
 .btn-outline,
 .btn-outline:hover,
 .btn-outline:focus,
 .btn-outline:visited {
-    background-color: #fff;
+    background-color: var(--surface);
     color: var(--navy);
-    border-color: var(--navy);
+    border-color: var(--border);
 }
 
 .btn-light,
 .btn-light:focus,
 .btn-light:visited {
-    background-color: #fff;
+    background-color: var(--white);
     color: var(--navy);
-    border-color: #e1e6ef;
+    border-color: var(--border);
 }
 
 /* ---------- Hover ---------- */
 .btn:hover {
-    filter: brightness(0.92);
+    filter: brightness(0.96);
+    transform: translateY(-1px);
 }
 
 .btn-light:hover {
-    background-color: #f6f8fc;
+    background-color: var(--bg);
     color: var(--navy);
-    border-color: #e1e6ef;
+    border-color: color-mix(in srgb, var(--blue) 25%, var(--white));
     filter: none;
 }
 
 /* ---------- Sizes / shapes ---------- */
 .btn-icon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    font-size: 22px;
+    font-size: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
 }

@@ -15,13 +15,14 @@
 }
 
 .cselect__icon {
-    left: 15px;
-    font-size: 16px;
+    left: 12px;
+    font-size: 14px;
+    color: var(--blue);
 }
 
 .cselect__chevron {
-    right: 13px;
-    font-size: 12px;
+    right: 12px;
+    font-size: 11px;
     transition: transform 0.2s ease;
 }
 
@@ -34,11 +35,11 @@
     display: flex;
     align-items: center;
     width: 100%;
-    height: var(--care-field-h, 34px);
-    padding: 0 34px 0 45px;
+    height: var(--care-field-h, 38px);
+    padding: 0 32px 0 36px;
     background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border: 1px solid #c9d8e6;
+    border-radius: 10px;
     color: var(--navy);
     font: 400 12.5px "Poppins", sans-serif;
     text-align: left;
@@ -46,8 +47,12 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.cselect.is-no-icon .cselect__trigger {
+    padding: 0 32px 0 12px;
+}
+
 .cselect__trigger.is-placeholder {
-    color: #5b6b8a;
+    color: #4d5d75;
 }
 
 .cselect__trigger:hover {

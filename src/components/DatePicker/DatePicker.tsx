@@ -24,6 +24,7 @@ const formatLabel = (iso: string) => {
 }
 
 type Props = {
+    id?: string
     name: string
     value: string // "YYYY-MM-DD" or ""
     onChange: (value: string) => void
@@ -31,7 +32,7 @@ type Props = {
     min?: string
 }
 
-const DatePicker = ({ name, value, onChange, placeholder = 'Select Date', min }: Props) => {
+const DatePicker = ({ id, name, value, onChange, placeholder = 'dd/mm/yyyy', min }: Props) => {
     const minISO = min ?? todayISO()
     const popupId = useId()
 
@@ -158,9 +159,8 @@ const DatePicker = ({ name, value, onChange, placeholder = 'Select Date', min }:
                 if (open && !rootRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false)
             }}
         >
-            <i className="bi bi-calendar dpicker__icon" aria-hidden="true" />
-
             <button
+                id={id}
                 type="button"
                 ref={triggerRef}
                 className={`dpicker__trigger${value ? '' : ' is-placeholder'}`}
@@ -173,6 +173,8 @@ const DatePicker = ({ name, value, onChange, placeholder = 'Select Date', min }:
                 <span className="dpicker__value">{value ? formatLabel(value) : placeholder}</span>
             </button>
 
+            <i className="bi bi-calendar dpicker__icon" aria-hidden="true" />
+
             <input type="hidden" name={name} value={value} />
 
             {open && (
@@ -181,7 +183,7 @@ const DatePicker = ({ name, value, onChange, placeholder = 'Select Date', min }:
                     role="dialog"
                     aria-label="Choose a date"
                     id={popupId}
-                    onMouseDown={(e) => e.preventDefault()} // keep focus inside while clicking
+                    onMouseDown={(e) => e.preventDefault()}
                 >
                     {/* Header */}
                     <div className="dpicker__header">

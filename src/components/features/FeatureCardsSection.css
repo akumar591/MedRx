@@ -1,9 +1,11 @@
 .feature-cards-section {
-    --fc-height: 195px;
+    --fc-height: 176px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
     width: 100%;
+    max-width: calc(1680px + (var(--page-gutter) * 2));
+    margin: 0 auto;
     padding: 8px var(--page-gutter);
 }
 
@@ -13,7 +15,7 @@
     height: var(--fc-height);
 }
 
-.feature-cards-section__item>* {
+.feature-cards-section__item > * {
     flex: 1;
     width: 100%;
     max-width: none;
@@ -23,26 +25,18 @@
 
 @media (max-width: 1399px) {
     .feature-cards-section {
-        --fc-height: 210px;
+        --fc-height: 184px;
         gap: 12px;
     }
 }
 
-@media (max-width: 1199px) {
-    .feature-cards-section {
-        --fc-height: 195px;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-    }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 991px) {
     .feature-cards-section {
         grid-template-columns: 1fr;
     }
 
     .feature-cards-section__item,
-    .feature-cards-section__item>* {
+    .feature-cards-section__item > * {
         height: auto;
     }
 }

@@ -1,16 +1,23 @@
-
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import "./Header.css";
 import logo from "../../assets/MedRx Heartbeat Swoosh-Logo.png";
 
-const NAV_ITEMS = [
-    { label: "Home", href: "/home" },
-    { label: "Doctors", href: "/doctors" },
-    { label: "Hospitals", href: "/hospitals" },
-    { label: "Pharmacy", href: "/pharmacy" },
-    { label: "Diagnostics", href: "/diagnostics" },
-    { label: "Medical Tourism", href: "/medical-tourism" },
+type NavItem = {
+    label: string;
+    href: string;
+    icon?: string;
+    isHome?: boolean;
+    hasDropdown?: boolean;
+};
+
+const NAV_ITEMS: NavItem[] = [
+    { label: "Home", href: "/home", isHome: true },
+    { label: "Doctors", href: "/doctors", icon: "bi-person" },
+    { label: "Hospitals", href: "/hospitals", icon: "bi-building" },
+    { label: "Pharmacy", href: "/pharmacy", icon: "bi-capsule-pill" },
+    { label: "Diagnostics", href: "/diagnostics", icon: "bi-clipboard" },
+    { label: "Medical Tourism", href: "/medical-tourism", icon: "bi-globe" },
     { label: "More", href: "#", hasDropdown: true },
 ];
 
@@ -32,7 +39,7 @@ export default function Header() {
 
     useEffect(() => {
         const onResize = () => {
-            if (window.innerWidth > 1300) {
+            if (window.innerWidth > 1280) {
                 setMenuOpen(false);
             }
         };
@@ -45,111 +52,156 @@ export default function Header() {
     return (
         <header className="site-header">
             <div className="site-header__inner">
+                {/* Left rounded pill: Brand + Primary Nav */}
+                <div className="site-header__pill">
+                    <Link
+                        to="/home"
+                        className="site-header__brand"
+                        onClick={() => setMenuOpen(false)}
+                        aria-label="MedRx Home"
+                    >
+                        <img
+                            src={logo}
+                            alt="MedRx"
+                            className="site-header__logo"
+                        />
 
-                {/* Logo */}
-                <Link
-                    to="/home"
-                    className="site-header__brand"
-                    onClick={() => setMenuOpen(false)}
-                    aria-label="MedRx Home"
-                >
-                    <img
-                        src={logo}
-                        alt="MedRx"
-                        className="site-header__logo"
-                    />
+                        <span className="site-header__divider" />
 
-                    <span className="site-header__divider" />
+                        <span className="site-header__tagline">
+                            Global Healthcare <br /> Platform
+                        </span>
+                    </Link>
 
-                    <span className="site-header__tagline">
-                        Global Healthcare <br /> Platform
-                    </span>
-                </Link>
+                    <nav
+                        id="site-nav"
+                        className={`site-header__nav ${menuOpen ? "is-open" : ""}`}
+                        aria-label="Main"
+                    >
+                        <ul className="site-header__menu">
+                            {NAV_ITEMS.map((item) => {
+                                const isActive =
+                                    location.pathname === item.href ||
+                                    (location.pathname === "/" && item.href === "/home");
 
-                {/* Navigation */}
-                <nav
-                    id="site-nav"
-                    className={`site-header__nav ${menuOpen ? "is-open" : ""
-                        }`}
-                    aria-label="Main"
-                >
-                    <ul className="site-header__menu">
+                                return (
+                                    <li key={item.label}>
+                                        <Link
+                                            to={item.hasDropdown ? "#" : item.href}
+                                            className={`site-header__link ${isActive ? "is-active" : ""}`}
+                                            onClick={(e) => {
+                                                if (item.hasDropdown) {
+                                                    e.preventDefault();
+                                                    return;
+                                                }
+                                                setMenuOpen(false);
+                                            }}
+                                        >
+                                            {item.isHome && (
+                                                <svg
+                                                    className="site-header__svg-icon"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="1.9"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="M3 10.5 12 3l9 7.5" />
+                                                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+                                                </svg>
+                                            )}
 
-                        {NAV_ITEMS.map((item) => {
-                            const isActive = location.pathname === item.href;
+                                            {item.icon && (
+                                                <i
+                                                    className={`bi ${item.icon} site-header__nav-icon`}
+                                                    aria-hidden="true"
+                                                />
+                                            )}
 
-                            return (
-                                <li key={item.label}>
-                                    <Link
-                                        to={item.hasDropdown ? "#" : item.href}
-                                        className={`site-header__link ${isActive ? "is-active" : ""
-                                            }`}
-                                        onClick={(e) => {
-                                            if (item.hasDropdown) {
-                                                e.preventDefault();
-                                                return;
-                                            }
+                                            <span>{item.label}</span>
 
-                                            setMenuOpen(false);
-                                        }}
-                                    >
-                                        {item.label}
+                                            {item.hasDropdown && (
+                                                <i
+                                                    className="bi bi-chevron-down"
+                                                    aria-hidden="true"
+                                                />
+                                            )}
+                                        </Link>
+                                    </li>
+                                );
+                            })}
+                        </ul>
 
-                                        {item.hasDropdown && (
-                                            <i
-                                                className="bi bi-chevron-down"
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                    </Link>
-                                </li>
-                            );
-                        })}
+                        {/* Mobile / Tablet drawer actions */}
+                        <div className="site-header__drawer-actions">
+                            <button type="button" className="btn btn-light">
+                                <i className="bi bi-person" aria-hidden="true" />
+                                Login
+                            </button>
 
-                    </ul>
+                            <Link
+                                to="/doctors"
+                                className="btn btn-primary"
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                Book Consultation
+                                <i className="bi bi-arrow-right" aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </nav>
+                </div>
 
-                    {/* Header Actions */}
-                    <div className="site-header__actions">
-                        <button
-                            type="button"
-                            className="btn btn-light"
+                {/* Right desktop actions */}
+                <div className="site-header__actions">
+                    <button
+                        type="button"
+                        className="btn btn-light btn-icon site-header__bell"
+                        aria-label="Notifications"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="18"
+                            height="18"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
                         >
-                            <i
-                                className="bi bi-person"
-                                aria-hidden="true"
-                            />
-                            Login
-                        </button>
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span className="site-header__badge" aria-hidden="true" />
+                    </button>
 
-                        <button
-                            type="button"
-                            className="btn btn-primary"
-                        >
-                            Book Consultation
-                        </button>
-                    </div>
-                </nav>
+                    <button type="button" className="btn btn-light site-header__login">
+                        <i className="bi bi-person" aria-hidden="true" />
+                        Login
+                    </button>
 
-                {/* Mobile Menu */}
+                    <Link to="/doctors" className="btn btn-primary site-header__book">
+                        Book Consultation
+                        <i className="bi bi-arrow-right" aria-hidden="true" />
+                    </Link>
+                </div>
+
+                {/* Mobile / Tablet Menu Toggle */}
                 <button
                     type="button"
                     className="btn btn-light btn-icon site-header__toggle"
-                    aria-label={
-                        menuOpen ? "Close menu" : "Open menu"
-                    }
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={menuOpen}
                     aria-controls="site-nav"
-                    onClick={() =>
-                        setMenuOpen((open) => !open)
-                    }
+                    onClick={() => setMenuOpen((open) => !open)}
                 >
                     <i
-                        className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"
-                            }`}
+                        className={`bi ${menuOpen ? "bi-close" : "bi-list"}`}
                         aria-hidden="true"
                     />
                 </button>
-
             </div>
         </header>
     );

@@ -7,8 +7,9 @@ export type SelectOption = {
 }
 
 type Props = {
+    id?: string
     name: string
-    icon: string
+    icon?: string
     placeholder: string
     options: SelectOption[]
     value: string
@@ -16,7 +17,7 @@ type Props = {
     required?: boolean
 }
 
-const CustomSelect = ({ name, icon, placeholder, options, value, onChange, required }: Props) => {
+const CustomSelect = ({ id, name, icon, placeholder, options, value, onChange, required }: Props) => {
     const [open, setOpen] = useState(false)
     const [activeIndex, setActiveIndex] = useState(-1)
     const rootRef = useRef<HTMLDivElement>(null)
@@ -50,7 +51,6 @@ const CustomSelect = ({ name, icon, placeholder, options, value, onChange, requi
         return () => document.removeEventListener('mousedown', handleClick)
     }, [open])
 
-    // keep the highlighted option visible while using the keyboard
     useEffect(() => {
         if (!open || activeIndex < 0) return
         const item = listRef.current?.children[activeIndex] as HTMLElement | undefined
@@ -100,10 +100,11 @@ const CustomSelect = ({ name, icon, placeholder, options, value, onChange, requi
     }
 
     return (
-        <div className={`cselect${open ? ' is-open' : ''}`} ref={rootRef}>
-            <i className={`bi ${icon} cselect__icon`} aria-hidden="true" />
+        <div className={`cselect${open ? ' is-open' : ''}${icon ? '' : ' is-no-icon'}`} ref={rootRef}>
+            {icon && <i className={`bi ${icon} cselect__icon`} aria-hidden="true" />}
 
             <button
+                id={id}
                 type="button"
                 className={`cselect__trigger${selected ? '' : ' is-placeholder'}`}
                 aria-haspopup="listbox"
@@ -118,7 +119,6 @@ const CustomSelect = ({ name, icon, placeholder, options, value, onChange, requi
 
             <i className="bi bi-chevron-down cselect__chevron" aria-hidden="true" />
 
-            {/* Invisible input so the browser's "required" check still works on submit */}
             <input
                 className="cselect__native"
                 name={name}

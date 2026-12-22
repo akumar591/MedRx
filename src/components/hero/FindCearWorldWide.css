@@ -3,28 +3,31 @@
 .care-card {
     --care-field-h: 34px;
     width: 100%;
-    max-width: 420px;
-    padding: 14px 18px 15px;
-    background: #fff;
+    padding: 14px 15px;
+    background: var(--white, var(--surface));
     border: 1px solid var(--border);
-    border-radius: 13px;
-    box-shadow: 0 10px 28px rgba(15, 37, 87, 0.14);
-}
-
-.care-card__title {
-    margin-bottom: 14px;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 20px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--navy) 12%, transparent);
     color: var(--navy);
 }
 
-/* ---------- Tabs ---------- */
+.care-card__title {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 22px;
+    color: var(--navy);
+}
+
+/* ---------- Segmented 4-tab bar ---------- */
 .care-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 15px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--bg);
 }
 
 .care-tab {
@@ -32,24 +35,39 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    height: 64px;
+    gap: 4px;
+    height: 48px;
     padding: 0 2px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--navy);
-    font: 500 11.5px "Poppins", sans-serif;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: color-mix(in srgb, var(--navy) 80%, var(--white, var(--surface)));
+    font: 600 10.5px "Poppins", sans-serif;
+    line-height: 1.1;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.care-tab .bi {
-    font-size: 20px;
+.care-tab__icon {
+    display: inline-flex;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
 }
 
-.care-tab:hover {
-    border-color: var(--navy);
+.care-tab__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.care-tab__label {
+    white-space: nowrap;
+}
+
+.care-tab:hover:not(.is-active) {
+    background: color-mix(in srgb, var(--white, var(--surface)) 70%, transparent);
+    color: var(--navy);
 }
 
 .care-tab:focus-visible {
@@ -58,9 +76,8 @@
 }
 
 .care-tab.is-active {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
+    background: var(--navy);
+    color: var(--white, var(--surface));
 }
 
 /* ---------- Form ---------- */
@@ -70,68 +87,84 @@
     gap: 8px;
 }
 
-.care-field {
-    position: relative;
+.care-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
-.care-field__icon,
-.care-field__chevron {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
+.care-field-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--navy);
-}
-
-.care-field__icon {
-    left: 15px;
-    font-size: 16px;
-}
-
-.care-field__chevron {
-    right: 13px;
-    font-size: 12px;
-}
-
-.care-field__control {
-    width: 100%;
-    height: var(--care-field-h);
-    padding: 0 34px 0 45px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--navy);
-    font: 400 12.5px "Poppins", sans-serif;
-    appearance: none;
-    -webkit-appearance: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.care-field__control::placeholder {
-    color: #5b6b8a;
-}
-
-.care-field__control:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.15);
 }
 
 .care-card__submit {
     width: 100%;
-    height: 39px;
-    margin-top: 6px;
+    height: 38px;
+    margin-top: 2px;
     padding: 0 16px;
-    font-size: 15px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--red);
+    color: var(--white, var(--surface));
+    font: 600 13.5px "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+.care-card__submit:hover,
+.care-card__submit:focus-visible {
+    background: color-mix(in srgb, var(--red) 80%, var(--navy));
+    color: var(--white, var(--surface));
 }
 
 /* ---------- Small screens ---------- */
-@media (max-width: 480px) {
+@media (max-width: 1023px) {
     .care-card {
-        padding: 14px 14px 15px;
+        --care-field-h: 42px;
+        padding: 18px 16px;
     }
 
     .care-tab {
-        font-size: 11px;
+        height: 58px;
+        font-size: 11.5px;
     }
+
+    .care-tab__icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .care-card__submit {
+        height: 44px;
+        font-size: 14.5px;
+    }
+}
+
+@media (max-width: 400px) {
+    .care-tab {
+        font-size: 10.5px;
+    }
+}
+
+/* ---------- Dropdown / calendar layering ---------- */
+.care-form>* {
+    position: relative;
+}
+
+.care-form> :nth-child(1) {
+    z-index: 4;
+}
+
+.care-form> :nth-child(2) {
+    z-index: 3;
+}
+
+.care-form> :nth-child(3) {
+    z-index: 2;
+}
+
+.care-form> :nth-child(4) {
+    z-index: 1;
 }

@@ -1,122 +1,347 @@
 /* ===== Hero section ===== */
 
 .hero {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    padding: 18px 0;
-    background-color: #eaf3fb;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    padding: 4px var(--page-gutter) 8px;
 }
 
 .hero__inner {
+    position: relative;
+    z-index: 5;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 371px;
+    grid-template-columns: minmax(0, 1fr) 354px;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
     width: 100%;
     max-width: 1680px;
+    min-height: 332px;
     margin: 0 auto;
-    padding: 0 24px 0 38px;
+    padding: 12px 20px 24px 40px;
+    background: linear-gradient(135deg, var(--bg) 0%, color-mix(in srgb, var(--border) 70%, var(--bg)) 100%);
+    border: 1px solid color-mix(in srgb, var(--white, var(--surface)) 90%, transparent);
+    border-radius: 22px;
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--navy) 8%, transparent);
+    overflow: visible;
+}
+
+/* ---------- Shared slider track ---------- */
+.hero__track {
+    display: flex;
+    width: 100%;
+    will-change: transform;
+}
+
+/* ---------- Background / Banner media ---------- */
+.hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            color-mix(in srgb, var(--bg) 98%, transparent) 0%,
+            color-mix(in srgb, var(--bg) 88%, transparent) 36%,
+            color-mix(in srgb, var(--bg) 25%, transparent) 58%,
+            transparent 74%);
+    pointer-events: none;
+}
+
+.hero__media-track {
+    height: 100%;
+}
+
+.hero__media-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.hero__media-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* ---------- Decorative heartbeat icon ---------- */
+.hero__pulse {
+    position: absolute;
+    left: 39%;
+    top: 20%;
+    z-index: 1;
+    width: 48px;
+    height: 44px;
+    color: var(--teal);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.hero__pulse svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 /* ---------- Left content ---------- */
 .hero__content {
-    align-self: start;
-    max-width: 560px;
-    padding-top: 20px;
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+}
+
+.hero__copy-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero__copy-track {
+    align-items: stretch;
+}
+
+.hero__copy-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
 }
 
 .hero__title {
-    font-size: clamp(28px, 3.1vw, 46px);
+    font-size: clamp(26px, 2.75vw, 40px);
     font-weight: 700;
-    line-height: 1.02;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     color: var(--navy);
 }
 
 .hero__title span {
     display: block;
-    color: var(--red);
+    width: fit-content;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero__text {
     margin-top: 8px;
-    max-width: 470px;
-    font-size: 17px;
+    max-width: 460px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 1.2;
-    color: #1a2540;
+    line-height: 1.38;
+    color: var(--navy);
 }
 
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .hero__actions .btn {
-    height: 42px;
-    padding: 0 24px;
-    font-size: 16px;
+    height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
     text-decoration: none;
+}
+
+.hero__cta-viewport {
+    flex: 0 0 auto;
+    width: 280px;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 2px 0;
+}
+
+.hero__cta-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+.hero__primary-btn {
+    width: 100%;
+}
+
+.hero__how-btn {
+    font-weight: 600;
+}
+
+/* ---------- Pagination dots ---------- */
+.hero__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    z-index: 3;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--navy) 8%, transparent);
+}
+
+.hero__dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--navy) 25%, transparent);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.hero__dot::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+}
+
+.hero__dot:hover {
+    background: color-mix(in srgb, var(--navy) 50%, transparent);
+}
+
+.hero__dot.is-active {
+    width: 24px;
+    background: var(--blue);
+}
+
+.hero__dot:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
 }
 
 /* ---------- Right card ---------- */
 .hero__card {
     position: relative;
-    z-index: 2;
-    width: 371px;
+    z-index: 4;
+    width: 354px;
     justify-self: end;
 }
 
-/* ---------- Tablet / mobile ---------- */
-@media (max-width: 991px) {
-    .hero {
-        padding: 32px 0;
-        background-position: 65% top;
-    }
-
-    .hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.7) 100%);
-        pointer-events: none;
+@media (max-width: 1220px) {
+    .hero__pulse {
+        display: none;
     }
 
     .hero__inner {
-        position: relative;
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 0 24px;
-    }
-
-    .hero__content {
-        align-self: auto;
-        padding-top: 0;
-    }
-
-    .hero__card {
-        width: 100%;
-        max-width: 480px;
-        justify-self: start;
+        padding: 12px 18px 24px 26px;
     }
 }
 
-@media (max-width: 480px) {
+/* ---------- Tablet / mobile (< 1024px) ---------- */
+@media (max-width: 1023px) {
     .hero__inner {
-        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        min-height: 0;
+        padding: 22px 20px;
+    }
+
+    .hero__content {
+        order: 1;
+        align-self: auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
     }
 
     .hero__text {
-        font-size: 16px;
+        max-width: 620px;
+    }
+
+    .hero__media {
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        min-width: 0;
+        border-radius: 14px;
+        box-shadow: 0 8px 22px color-mix(in srgb, var(--navy) 10%, transparent);
+    }
+
+    .hero__media::after {
+        display: none;
+    }
+
+    .hero__media-track {
+        height: auto;
+    }
+
+    .hero__media-slide {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .hero__dots {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        order: 3;
+        align-self: center;
+        margin-top: -4px;
+    }
+
+    .hero__card {
+        order: 4;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        align-self: stretch;
+    }
+
+    .hero__card .care-card {
+        max-width: 100%;
+    }
+}
+
+/* ---------- Mobile (< 768px): 4:3 image ratio ---------- */
+@media (max-width: 767px) {
+    .hero__media-slide {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (max-width: 575px) {
+    .hero {
+        padding: 4px var(--page-gutter) 8px;
+    }
+
+    .hero__inner {
+        padding: 18px 14px;
+        gap: 14px;
+        border-radius: 18px;
+    }
+
+    .hero__text {
+        font-size: 14.5px;
+    }
+
+    .hero__cta-viewport {
+        width: 100%;
     }
 
     .hero__actions .btn {
         flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero__track,
+    .hero__dot {
+        transition: none !important;
     }
 }

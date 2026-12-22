@@ -8,9 +8,9 @@
 .dpicker__icon {
     position: absolute;
     top: 50%;
-    left: 15px;
+    right: 12px;
     transform: translateY(-50%);
-    font-size: 16px;
+    font-size: 13px;
     color: var(--navy);
     pointer-events: none;
 }
@@ -19,11 +19,11 @@
     display: flex;
     align-items: center;
     width: 100%;
-    height: var(--care-field-h, 34px);
-    padding: 0 14px 0 45px;
+    height: var(--care-field-h, 38px);
+    padding: 0 34px 0 12px;
     background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border: 1px solid #c9d8e6;
+    border-radius: 10px;
     color: var(--navy);
     font: 400 12.5px "Poppins", sans-serif;
     text-align: left;
@@ -32,7 +32,7 @@
 }
 
 .dpicker__trigger.is-placeholder {
-    color: #5b6b8a;
+    color: #4d5d75;
 }
 
 .dpicker__trigger:hover {

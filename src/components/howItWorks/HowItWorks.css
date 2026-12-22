@@ -1,0 +1,168 @@
+:root {
+    --white: #ffffff;
+}
+
+.hiw {
+    width: 100%;
+    padding: 8px var(--page-gutter) 4px;
+}
+
+.hiw__card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 8px 20px 8px 28px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* ---------- Left header ---------- */
+.hiw__head {
+    flex-shrink: 0;
+    width: 120px;
+}
+
+.hiw__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy);
+    text-shadow: 0 0 0.4px currentColor;
+}
+
+/* ---------- Horizontal connected steps ---------- */
+.hiw__steps {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hiw__step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.hiw__num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--red);
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.hiw__label {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+.hiw__connector {
+    flex: 0 1 44px;
+    width: clamp(18px, 2.8vw, 44px);
+    height: 1px;
+    background: var(--teal);
+}
+
+/* ---------- CTA ---------- */
+.hiw__cta {
+    flex-shrink: 0;
+}
+
+.hiw__btn,
+.hiw__btn:hover,
+.hiw__btn:focus {
+    height: 44px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+    .hiw__card {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 6px 16px;
+    }
+
+    .hiw__head {
+        width: auto;
+        flex: 1 1 auto;
+    }
+
+    .hiw__steps {
+        order: 3;
+        flex: 1 1 100%;
+        justify-content: space-between;
+    }
+
+    .hiw__cta {
+        order: 2;
+    }
+}
+
+@media (max-width: 900px) {
+    .hiw__steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hiw__label {
+        white-space: normal;
+    }
+
+    .hiw__connector {
+        display: none;
+    }
+}
+
+@media (max-width: 575px) {
+    .hiw__steps {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .hiw__cta {
+        order: 4;
+        width: 100%;
+    }
+
+    .hiw__btn,
+    .hiw__btn:hover {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hiw__card {
+        padding: 6px 14px;
+    }
+}
