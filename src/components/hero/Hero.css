@@ -143,11 +143,44 @@
     margin-top: 16px;
 }
 
+/* ---------- Buttons ---------- */
 .hero__actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     height: 40px;
     padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
     font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
+}
+
+.hero__actions .primary-btn {
+    background: color-mix(in srgb, var(--cyan) 80%, var(--navy));
+    color: var(--surface);
+}
+
+.hero__actions .btn-outline {
+    background: var(--surface);
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.hero__actions .btn:hover {
+    filter: brightness(0.94);
+}
+
+.hero__actions .btn:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: -4px;
+}
+
+.hero__actions .primary-btn:focus-visible {
+    outline-color: var(--surface);
 }
 
 .hero__cta-viewport {
@@ -163,12 +196,8 @@
     min-width: 100%;
 }
 
-.hero__primary-btn {
+.hero__actions .hero__primary-btn {
     width: 100%;
-}
-
-.hero__how-btn {
-    font-weight: 600;
 }
 
 /* ---------- Pagination dots ---------- */
@@ -315,10 +344,6 @@
 }
 
 @media (max-width: 575px) {
-    .hero {
-        padding: 4px var(--page-gutter) 8px;
-    }
-
     .hero__inner {
         padding: 18px 14px;
         gap: 14px;

@@ -389,7 +389,7 @@ const Hero = () => {
                                         >
                                             <Link
                                                 to={item.slide.buttonHref}
-                                                className="btn hero__primary-btn"
+                                                className="btn btn-primary hero__primary-btn"
                                                 tabIndex={isActiveReal ? undefined : -1}
                                             >
                                                 <i
