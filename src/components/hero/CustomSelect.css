@@ -37,8 +37,8 @@
     width: 100%;
     height: var(--care-field-h, 38px);
     padding: 0 32px 0 36px;
-    background: #fff;
-    border: 1px solid #c9d8e6;
+    background: var(--white);
+    border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--navy);
     font: 400 12.5px "Poppins", sans-serif;
@@ -52,18 +52,18 @@
 }
 
 .cselect__trigger.is-placeholder {
-    color: #4d5d75;
+    color: color-mix(in srgb, var(--navy) 65%, var(--white));
 }
 
 .cselect__trigger:hover {
-    border-color: #b9c9de;
+    border-color: color-mix(in srgb, var(--navy) 32%, var(--white));
 }
 
 .cselect__trigger:focus-visible,
 .cselect.is-open .cselect__trigger {
     outline: none;
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent);
 }
 
 .cselect__value {
@@ -84,13 +84,13 @@
     padding: 5px;
     overflow-y: auto;
     list-style: none;
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 8px;
-    box-shadow: 0 14px 32px rgba(15, 37, 87, 0.16);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--navy) 16%, transparent);
     animation: cselect-in 0.14s ease-out;
     scrollbar-width: thin;
-    scrollbar-color: #c3d1e3 transparent;
+    scrollbar-color: color-mix(in srgb, var(--navy) 28%, var(--white)) transparent;
 }
 
 .cselect__menu::-webkit-scrollbar {
@@ -98,7 +98,7 @@
 }
 
 .cselect__menu::-webkit-scrollbar-thumb {
-    background: #c3d1e3;
+    background: color-mix(in srgb, var(--navy) 28%, var(--white));
     border-radius: 6px;
 }
 
@@ -132,7 +132,7 @@
 }
 
 .cselect__option.is-selected {
-    background: #e8f0fa;
+    background: color-mix(in srgb, var(--blue) 12%, var(--bg));
     color: var(--blue);
     font-weight: 500;
 }

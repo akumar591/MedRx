@@ -38,7 +38,7 @@ const WhyChoose = () => {
                     ))}
                 </ul>
 
-                <a href="#get-started" className="btn btn-primary why__btn">
+                <a href="#get-started" className="btn why__btn">
                     Start Now
                     <i className="bi bi-arrow-right" aria-hidden="true" />
                 </a>

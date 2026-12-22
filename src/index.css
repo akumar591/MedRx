@@ -11,6 +11,8 @@
   --teal: #0d9488;
   --cyan: #0a8677;
   --white: #ffffff;
+  --primary-gradient: linear-gradient(90deg, #093e48 0%, #0f5664 100%);
+  --secondary-gradient: linear-gradient(90deg, #0d9488 0%, #0b8a63 100%);
   --teal-gradient: linear-gradient(90deg, #0a5c5a 0%, #0b8274 100%);
   --mint-gradient: linear-gradient(90deg, #087f6f 0%, #0b8a63 100%);
   --bg: #f1faf8;

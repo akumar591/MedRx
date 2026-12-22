@@ -1,8 +1,8 @@
 /* ===== Our Healthcare Services ===== */
 
 .services {
-    --services-accent: color-mix(in srgb, var(--cyan) 80%, var(--navy));
-    --services-line: color-mix(in srgb, var(--blue) 16%, var(--bg));
+    --services-accent: var(--teal);
+    --services-line: var(--border);
     width: 100%;
     padding: 12px var(--page-gutter);
 }
@@ -77,8 +77,8 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--cyan) 12%, var(--surface));
-    color: var(--services-accent);
+    background: color-mix(in srgb, var(--teal) 12%, var(--surface));
+    color: var(--navy);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -110,13 +110,13 @@
 /* ---------- Hover / focus ---------- */
 .services__card:hover,
 .services__card:focus-visible {
-    background: color-mix(in srgb, var(--cyan) 7%, var(--surface));
+    background: color-mix(in srgb, var(--teal) 7%, var(--surface));
 }
 
 .services__card:hover .services__icon,
 .services__card:focus-visible .services__icon {
-    background: var(--services-accent);
-    color: var(--surface);
+    background: var(--teal);
+    color: var(--white);
 }
 
 .services__card:focus-visible {

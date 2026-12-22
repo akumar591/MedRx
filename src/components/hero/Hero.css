@@ -15,7 +15,7 @@
     max-width: 1680px;
     min-height: 332px;
     margin: 0 auto;
-    padding: 12px 20px 24px 40px;
+    padding: 16px 12px 16px 40px;
     background: linear-gradient(135deg, var(--bg) 0%, color-mix(in srgb, var(--border) 70%, var(--bg)) 100%);
     border: 1px solid color-mix(in srgb, var(--white, var(--surface)) 90%, transparent);
     border-radius: 22px;
@@ -185,19 +185,28 @@
 
 .hero__cta-viewport {
     flex: 0 0 auto;
-    width: 280px;
+    width: 328px;
     max-width: 100%;
     overflow: hidden;
-    padding: 2px 0;
+    padding: 6px 0 14px;
+    margin: -6px 0 -14px;
 }
 
 .hero__cta-slide {
     flex: 0 0 100%;
     min-width: 100%;
+    padding: 0 6px;
 }
 
 .hero__actions .hero__primary-btn {
     width: 100%;
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--navy) 18%, transparent);
+}
+
+.hero__how-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
 /* ---------- Pagination dots ---------- */
@@ -241,7 +250,7 @@
 
 .hero__dot.is-active {
     width: 24px;
-    background: var(--blue);
+    background: var(--navy);
 }
 
 .hero__dot:focus-visible {
@@ -250,11 +259,31 @@
 }
 
 /* ---------- Right card ---------- */
+.hero__inner.is-card-minimized {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .hero__card {
     position: relative;
     z-index: 4;
     width: 354px;
     justify-self: end;
+}
+
+.hero__card.is-minimized {
+    display: none;
+}
+
+.hero__card-restore {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 17px;
 }
 
 @media (max-width: 1220px) {
@@ -263,7 +292,7 @@
     }
 
     .hero__inner {
-        padding: 12px 18px 24px 26px;
+        padding: 16px 11px 16px 26px;
     }
 }
 
@@ -334,6 +363,14 @@
     .hero__card .care-card {
         max-width: 100%;
     }
+
+    .hero__card-restore {
+        position: relative;
+        top: auto;
+        right: auto;
+        order: 4;
+        align-self: flex-end;
+    }
 }
 
 /* ---------- Mobile (< 768px): 4:3 image ratio ---------- */
@@ -360,6 +397,11 @@
 
     .hero__actions .btn {
         flex: 1 1 100%;
+    }
+
+    .hero__card-restore {
+        width: 44px;
+        height: 44px;
     }
 }
 

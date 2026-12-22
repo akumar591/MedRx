@@ -87,20 +87,22 @@
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .site-header__link:not(.is-active):hover {
-    background: var(--bg);
-    color: var(--navy);
+    background: var(--primary-gradient);
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--navy) 24%, transparent);
 }
 
 .site-header__link.is-active,
 .site-header__link.is-active:hover,
 .site-header__link.is-active:focus {
-    background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 100%);
-    color: var(--white, var(--surface));
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--cyan) 28%, transparent);
+    background: var(--primary-gradient);
+    color: var(--white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--navy) 24%, transparent);
 }
 
 .site-header__svg-icon {

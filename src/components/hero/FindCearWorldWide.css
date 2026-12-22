@@ -11,12 +11,52 @@
     color: var(--navy);
 }
 
-.care-card__title {
+.care-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     margin: 0 0 10px;
+}
+
+.care-card__title {
+    margin: 0;
     font-size: 17px;
     font-weight: 700;
     line-height: 22px;
     color: var(--navy);
+}
+
+.care-card__minimize {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--navy) 16%, var(--white));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--navy) 7%, var(--white));
+    color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.care-card__minimize svg {
+    width: 14px;
+    height: 14px;
+}
+
+.care-card__minimize:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
+
+.care-card__minimize:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
 }
 
 /* ---------- Segmented 4-tab bar ---------- */
@@ -105,18 +145,8 @@
     height: 38px;
     margin-top: 2px;
     padding: 0 16px;
-    border: 0;
     border-radius: 11px;
-    background: var(--red);
-    color: var(--white, var(--surface));
     font: 600 13.5px "Poppins", sans-serif;
-    cursor: pointer;
-}
-
-.care-card__submit:hover,
-.care-card__submit:focus-visible {
-    background: color-mix(in srgb, var(--red) 80%, var(--navy));
-    color: var(--white, var(--surface));
 }
 
 /* ---------- Small screens ---------- */

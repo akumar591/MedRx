@@ -18,7 +18,7 @@ const TABS: Tab[] = [
         key: 'consultation',
         label: 'Consultation',
         submitLabel: 'Find a Doctor',
-        placeholder: 'Select speciality',
+        placeholder: 'Select Speciality',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" />
@@ -30,7 +30,7 @@ const TABS: Tab[] = [
         key: 'video',
         label: 'Teleconsult',
         submitLabel: 'Start a Teleconsult',
-        placeholder: 'Select speciality',
+        placeholder: 'Select Speciality',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="6" width="12" height="12" rx="2" />
@@ -42,7 +42,7 @@ const TABS: Tab[] = [
         key: 'pharmacy',
         label: 'Pharmacy',
         submitLabel: 'Find a Pharmacy',
-        placeholder: 'Select category',
+        placeholder: 'Select Category',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)" />
@@ -54,7 +54,7 @@ const TABS: Tab[] = [
         key: 'hospital',
         label: 'Hospital',
         submitLabel: 'Find a Hospital',
-        placeholder: 'Select department',
+        placeholder: 'Select Department',
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 21V4h14v17M3 21h18M12 7v6M9 10h6M10 21v-4h4v4" />
@@ -91,9 +91,10 @@ type Props = {
     activeTabKey: TabKey
     onTabSelect: (tab: TabKey) => void
     onFormUse?: () => void
+    onMinimize?: () => void
 }
 
-const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse }: Props) => {
+const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse, onMinimize }: Props) => {
     const [specialty, setSpecialty] = useState('')
     const [location, setLocation] = useState('')
     const [date, setDate] = useState('')
@@ -118,9 +119,25 @@ const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse }: P
 
     return (
         <section className="care-card" aria-labelledby="care-card-title">
-            <h2 className="care-card__title" id="care-card-title">
-                Find Care Worldwide
-            </h2>
+            <div className="care-card__header">
+                <h2 className="care-card__title" id="care-card-title">
+                    Find Care Worldwide
+                </h2>
+
+                {onMinimize && (
+                    <button
+                        type="button"
+                        className="care-card__minimize"
+                        aria-label="Minimize Find Care Worldwide"
+                        title="Minimize"
+                        onClick={onMinimize}
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                )}
+            </div>
 
             {/* 4-column segmented service selector */}
             <div className="care-tabs" role="tablist" aria-label="Service type">
@@ -166,7 +183,7 @@ const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse }: P
                     <CustomSelect
                         id="care-location"
                         name="location"
-                        placeholder="Choose city or country"
+                        placeholder="Choose City or Country"
                         options={LOCATIONS}
                         value={location}
                         onChange={handleField(setLocation)}
@@ -181,13 +198,13 @@ const FindCareWorldwide = ({ onSearch, activeTabKey, onTabSelect, onFormUse }: P
                     <DatePicker
                         id="care-date"
                         name="date"
-                        placeholder="dd/mm/yyyy"
+                        placeholder="DD/MM/YYYY"
                         value={date}
                         onChange={handleField(setDate)}
                     />
                 </div>
 
-                <button type="submit" className="btn care-card__submit">
+                <button type="submit" className="btn btn-primary care-card__submit">
                     {activeTab.submitLabel}
                 </button>
             </form>

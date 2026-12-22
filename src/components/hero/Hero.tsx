@@ -106,6 +106,7 @@ const Hero = () => {
     const [isFocused, setIsFocused] = useState(false)
     const [isCardHovered, setIsCardHovered] = useState(false)
     const [isCardFocused, setIsCardFocused] = useState(false)
+    const [isCardMinimized, setIsCardMinimized] = useState(false)
     const [isFormUsed, setIsFormUsed] = useState(false)
     const [manualInteractionCount, setManualInteractionCount] = useState(0)
     const [isPageHidden, setIsPageHidden] = useState(() =>
@@ -295,7 +296,7 @@ const Hero = () => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
-            <div className="hero__inner">
+            <div className={`hero__inner${isCardMinimized ? ' is-card-minimized' : ''}`}>
                 {/* Sliding Background / Banner Media */}
                 <div className="hero__media" aria-hidden="true">
                     <div
@@ -409,8 +410,20 @@ const Hero = () => {
                         </div>
 
                         <a href="#how-it-works" className="btn btn-outline hero__how-btn">
-                            How It Works
-                            <span aria-hidden="true">&rsaquo;</span>
+                            <svg
+                                className="hero__how-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="9.5" />
+                                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span>How It Works</span>
                         </a>
                     </div>
                 </div>
@@ -443,9 +456,22 @@ const Hero = () => {
                     })}
                 </div>
 
-                {/* Right fixed card */}
+                {/* Right fixed card (or minimized top-right circular trigger) */}
+                {isCardMinimized && (
+                    <button
+                        type="button"
+                        className="btn btn-primary hero__card-restore"
+                        aria-label="Open Find Care Worldwide"
+                        title="Find Care Worldwide"
+                        aria-expanded={false}
+                        onClick={() => setIsCardMinimized(false)}
+                    >
+                        <i className="bi bi-search" aria-hidden="true" />
+                    </button>
+                )}
+
                 <div
-                    className="hero__card"
+                    className={`hero__card${isCardMinimized ? ' is-minimized' : ''}`}
                     onMouseEnter={() => setIsCardHovered(true)}
                     onMouseLeave={() => setIsCardHovered(false)}
                     onFocusCapture={() => setIsCardFocused(true)}
@@ -460,6 +486,11 @@ const Hero = () => {
                         activeTabKey={syncedTabKey}
                         onTabSelect={handleTabSelect}
                         onFormUse={() => setIsFormUsed(true)}
+                        onMinimize={() => {
+                            setIsCardMinimized(true)
+                            setIsCardHovered(false)
+                            setIsCardFocused(false)
+                        }}
                     />
                 </div>
             </div>

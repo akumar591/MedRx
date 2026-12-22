@@ -21,8 +21,8 @@
     width: 100%;
     height: var(--care-field-h, 38px);
     padding: 0 34px 0 12px;
-    background: #fff;
-    border: 1px solid #c9d8e6;
+    background: var(--white);
+    border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--navy);
     font: 400 12.5px "Poppins", sans-serif;
@@ -32,18 +32,18 @@
 }
 
 .dpicker__trigger.is-placeholder {
-    color: #4d5d75;
+    color: color-mix(in srgb, var(--navy) 65%, var(--white));
 }
 
 .dpicker__trigger:hover {
-    border-color: #b9c9de;
+    border-color: color-mix(in srgb, var(--navy) 32%, var(--white));
 }
 
 .dpicker__trigger:focus-visible,
 .dpicker.is-open .dpicker__trigger {
     outline: none;
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(29, 79, 145, 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent);
 }
 
 /* ---------- Popup ---------- */
@@ -54,10 +54,10 @@
     right: 0;
     z-index: 100;
     padding: 12px;
-    background: #fff;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 14px 32px rgba(15, 37, 87, 0.16);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--navy) 16%, transparent);
     animation: dpicker-in 0.14s ease-out;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .dpicker__nav:hover:not(:disabled) {
-    background: #e3ecf7;
+    background: color-mix(in srgb, var(--blue) 12%, var(--bg));
 }
 
 .dpicker__nav:focus-visible {
@@ -147,7 +147,7 @@
     font-size: 11px;
     font-weight: 500;
     line-height: 22px;
-    color: #6b7b99;
+    color: color-mix(in srgb, var(--navy) 58%, var(--white));
 }
 
 .dpicker__grid {
@@ -183,12 +183,12 @@
 .dpicker__day.is-selected {
     background: var(--red);
     border-color: var(--red);
-    color: #fff;
+    color: var(--white);
     font-weight: 500;
 }
 
 .dpicker__day.is-disabled {
-    color: #b7c2d4;
+    color: color-mix(in srgb, var(--navy) 30%, var(--white));
     cursor: not-allowed;
 }
 
@@ -213,7 +213,7 @@
 }
 
 .dpicker__link--muted {
-    color: #6b7b99;
+    color: color-mix(in srgb, var(--navy) 58%, var(--white));
 }
 
 .dpicker__link:hover:not(:disabled) {

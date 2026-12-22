@@ -36,8 +36,9 @@ const HowItWorks = () => {
                 </ol>
 
                 <div className="hiw__cta">
-                    <button type="button" className="btn hiw__btn">
+                    <button type="button" className="btn btn-primary hiw__btn">
                         Get Started
+                        <i className="bi bi-arrow-right" aria-hidden="true" />
                     </button>
                 </div>
             </div>

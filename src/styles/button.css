@@ -32,16 +32,25 @@
 .btn-primary:hover,
 .btn-primary:focus,
 .btn-primary:visited {
-    background: var(--teal-gradient);
+    background: var(--primary-gradient);
     color: var(--white);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--red) 22%, transparent);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--navy) 24%, transparent);
+}
+
+.btn-secondary,
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:visited {
+    background: var(--secondary-gradient);
+    color: var(--white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
 .btn-teal,
 .btn-teal:hover,
 .btn-teal:focus,
 .btn-teal:visited {
-    background: var(--mint-gradient);
+    background: var(--secondary-gradient);
     color: var(--white);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--teal) 22%, transparent);
 }
@@ -50,9 +59,9 @@
 .btn-navy:hover,
 .btn-navy:focus,
 .btn-navy:visited {
-    background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 100%);
+    background: var(--secondary-gradient);
     color: var(--white);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--blue) 22%, transparent);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
 .btn-outline,

@@ -18,7 +18,7 @@
 
 .trust__item+.trust__item {
     padding-left: 20px;
-    border-left: 1px solid #cfd8e6;
+    border-left: 1px solid var(--border);
 }
 
 .trust__icon {
