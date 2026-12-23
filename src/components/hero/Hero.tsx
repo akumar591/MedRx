@@ -456,17 +456,17 @@ const Hero = () => {
                     })}
                 </div>
 
-                {/* Right fixed card (or minimized top-right circular trigger) */}
+                {/* Right fixed card (or minimized top-right pill trigger) */}
                 {isCardMinimized && (
                     <button
                         type="button"
                         className="btn btn-primary hero__card-restore"
-                        aria-label="Open Find Care Worldwide"
-                        title="Find Care Worldwide"
+                        aria-label="Find Care Worldwide"
                         aria-expanded={false}
                         onClick={() => setIsCardMinimized(false)}
                     >
                         <i className="bi bi-search" aria-hidden="true" />
+                        <span>Find Care</span>
                     </button>
                 )}
 
